@@ -285,7 +285,7 @@ class ImageActivity : AppCompatActivity() {
                             ExpressiveListDivider()
                             val notes = buildList {
                                 add(getString(R.string.image_choice_sizes, Units.bytes(image.gzBytes), Units.bytes(image.rawBytes)))
-                                add(getString(if (p.choice(image.id)?.tested == true) R.string.systems_chip_tested else R.string.systems_chip_untested))
+                                add(getString(if (p.choice(image.id)?.testedOn(android.os.Build.MODEL) == true) R.string.systems_chip_tested else R.string.systems_chip_untested))
                                 if (image.googleServices) add(getString(R.string.systems_chip_google))
                             }
                             ExpressiveListItem(title = Images.systemName(image, p), subtitle = notes.joinToString(" · "), icon = DualOsIcons.Layers)

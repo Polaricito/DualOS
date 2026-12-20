@@ -26,7 +26,9 @@ object CompatEvaluator {
 
     fun testedScope(profiles: List<PhoneProfile> = Profiles.BUILT_IN, images: List<ImageRef> = Images.ALL): String {
         val runs = profiles.flatMap { p ->
-            p.choices.filter { it.tested }.mapNotNull { c -> Images.byId(c.imageId, images)?.let { "${it.nameWithVariant} on the ${p.label}" } }
+            p.choices.filter { it.tested }.mapNotNull { c ->
+                Images.byId(c.imageId, images)?.let { "${it.nameWithVariant} on the ${p.label} (${c.testedModels.sorted().joinToString(", ")})" }
+            }
         }
         return if (runs.isEmpty()) "No session has run yet." else "Has run on: ${runs.joinToString("; ")}."
     }
@@ -94,10 +96,15 @@ object CompatEvaluator {
                 ID_PROFILE_DISABLED, Level.WARN, profile.disabledReason ?: "Not enabled in this build",
                 "${profile.label} (${profile.ids}) has a profile, but this build does not switch on it.",
             )
-            profile != null && profile.testedWithAnyImage -> out += Finding(
+            profile != null && profile.testedOn(f.model) -> out += Finding(
                 "tested-model", Level.OK, "Tested phone",
                 "Has run on the ${profile.label}: " +
-                    profile.choices.filter { it.tested }.joinToString("; ") { c -> Images.byId(c.imageId, images)?.nameWithVariant ?: c.imageId } + ".",
+                    profile.choices.filter { it.testedOn(f.model) }.joinToString("; ") { c -> Images.byId(c.imageId, images)?.nameWithVariant ?: c.imageId } + ".",
+            )
+            profile != null && profile.testedWithAnyImage -> out += Finding(
+                "untested-model", Level.WARN, "Not tested on this model yet",
+                "${testedScope(profiles, images)} Your ${profile.label} is an ${f.model.trim()}, whose firmware may differ, " +
+                    "so its systems are experimental until a session has run on one. You can continue after reading the warnings.",
             )
             profile != null -> out += Finding(
                 "untested-model", Level.WARN, "Not tested on this model yet",

@@ -259,6 +259,20 @@ BUILDS = [
         "service.incremental.so": "86c26d2b45e4cada376a25dda533d2206558bdf4fac63a2f82f3b6cee5ebf9be",
         "crashrecovery-aosp.capex": "83ca7b9bda8e6ec54e52f2ec3ec67674c41746be1ac8b8be62f10861cb87276f",
     }, [("vold", 0xd7fc, NAME), ("vold", 0x5f03c, TRY_START), ("service.incremental.so", 0x4e8b2, NAME)]),
+    # Evolution X 11.1 BP2A.250605.031.A2 (papacu's treble GSI with GApps, Android 16
+    # QPR0, SDK 36; EvolutionX-16.0-20250902--11.1-Unofficial). Its vold is another
+    # binary than Infinity-X 3.5's but the sites are the same (capstone, 2026-12-18):
+    # start() passes "vold" at 0xd7fd (leading NUL at 0xd7fc; adrp 0xd000 + add 0x7fd
+    # at 0x5f66c..0x5f670), try_start's tbz w19, #0, +0xd4 on isDeclared() is at
+    # 0x5f03c. service.incremental.so is byte-identical to LineageOS 23.0's (0x4e8b2).
+    # The crashrecovery capex has the AOSP rescue properties
+    # (persist.sys.disable_rescue / enable_rescue); its RescueParty.isDisabled() smali
+    # is NOT read yet: check the four tests before a session (docs/inplace-return.md).
+    ("Evolution X 11.1 BP2A.250605.031.A2 (papacu GSI)", {
+        "vold": "491cac20e4d86ff352a735db314912ae0e072d5ad670b51d9f7a12dce1723f24",
+        "service.incremental.so": "86c26d2b45e4cada376a25dda533d2206558bdf4fac63a2f82f3b6cee5ebf9be",
+        "crashrecovery-aosp.capex": "b0a2c651148ca3c8a76497d798c59d8b8fe69cc5abca2d637a9c426c53db21e9",
+    }, [("vold", 0xd7fc, NAME), ("vold", 0x5f03c, TRY_START), ("service.incremental.so", 0x4e8b2, NAME)]),
 ]
 def read(name):
     p = os.path.join(work, name)
@@ -1024,6 +1038,8 @@ if [ "$IMAGE_SDK" = 36 ]; then
     [ -f "$ONEOS_CAMERA_TABLE" ] || { echo "camera: SDK 36 image, but $(basename "$ONEOS_CAMERA_TABLE") is missing" >&2; exit 1; }
 fi
 export ONEOS_CAMERA_TABLE
+# ONEOS_HIDE_HIDDEN_CAMERA_IDS=1 (patch-framework-camera.sh): for a set with no Samsung Camera, whose camera
+# app is a third party's (Evolution X, out/overlays_evox_r1 was built with it, 2026-12-19). Exported by the caller.
 if [ "${ONEOS_NO_CAMERA_ABI:-0}" = 1 ]; then
     echo "camera bridge: left out (ONEOS_NO_CAMERA_ABI=1)"
     rm -f "$WORK/framework-cam.jar"

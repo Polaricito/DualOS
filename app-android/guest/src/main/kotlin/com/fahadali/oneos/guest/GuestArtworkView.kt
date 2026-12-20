@@ -14,12 +14,14 @@ object GuestArtworkView {
     @DrawableRes
     fun headerDrawable(systemName: String?): Int = when (familyFor(systemName)) {
         SystemFamily.INFINITYX -> R.drawable.os_infinity_header
-        SystemFamily.LINEAGE, SystemFamily.EVOX -> R.drawable.os_lineage_header
+        SystemFamily.EVOX -> R.drawable.os_evox_header
+        SystemFamily.LINEAGE -> R.drawable.os_lineage_header
     }
 
     @DrawableRes
     fun cardDrawable(systemName: String?): Int = when (familyFor(systemName)) {
         SystemFamily.INFINITYX -> R.drawable.os_infinity
-        SystemFamily.LINEAGE, SystemFamily.EVOX -> R.drawable.os_lineage
+        SystemFamily.EVOX -> R.drawable.os_evox
+        SystemFamily.LINEAGE -> R.drawable.os_lineage
     }
 }

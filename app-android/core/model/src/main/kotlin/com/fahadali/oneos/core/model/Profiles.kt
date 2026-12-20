@@ -12,9 +12,19 @@ data class ImageChoice(
     val imageId: String,
     /** [PackageSet.id] staged next to that image on this phone. */
     val packageSetId: String,
-    /** A session has run on this phone with this image; false = the untested tick at Switch. */
-    val tested: Boolean,
-)
+    /**
+     * The models (`ro.product.model`, upper case: "SM-A536E") sessions have run on with this image. The
+     * profile's other regional variants (SM-A536B, U, N, W…) ship other firmware, so on them the image stays
+     * Experimental (the untested tick at Switch) until a session has run there too.
+     */
+    val testedModels: Set<String> = emptySet(),
+) {
+    /** A session has run with this image on some model of the profile. */
+    val tested: Boolean get() = testedModels.isNotEmpty()
+
+    /** A session has run with this image on [model] itself: the card says Optimised. */
+    fun testedOn(model: String?): Boolean = model != null && model.trim().uppercase(Locale.ROOT) in testedModels
+}
 
 /**
  * The phone profile DualOS supports (Galaxy A53 5G exclusive). Matches only when
@@ -60,6 +70,12 @@ data class PhoneProfile(
     /** Some image has run on this phone (the device report's "Tested phone"). */
     val testedWithAnyImage: Boolean get() = choices.any { it.tested }
 
+    /** Some image has run on [model] itself. */
+    fun testedOn(model: String?): Boolean = choices.any { it.testedOn(model) }
+
+    /** "SM-A536E": the models sessions have run on, in order. */
+    val testedModels: List<String> get() = choices.flatMap { it.testedModels }.distinct().sorted()
+
     /** "SM-A536* / a53x / s5e8825". */
     val ids: String get() = "$modelPrefix* / $codename / $socModel"
 }
@@ -83,11 +99,17 @@ object Profiles {
     const val ID_NOTE_EXPECT_NO_START = "profile-expect-no-start"
     const val R_EXPECT_NO_START = "expect-no-start"
 
-    /** LineageOS 23 (the Galaxy A53 5G's own Android 16 QPR0 GSI), verified on real A53 hardware. */
-    private val LINEAGE23_CHOICE = ImageChoice(Images.ID_LINEAGE23, PackageSets.ID_LINEAGE23, tested = true)
+    /** The variant every system has run on so far (One UI 8.0, BP2A.250605.031.A3). */
+    const val MODEL_A536E = "SM-A536E"
 
-    /** Project Infinity-X 3.5 (Android 16 QPR0 / BP2A VANILLA EXT4 GSI). */
-    private val INFINITYX35_CHOICE = ImageChoice(Images.ID_INFINITYX35, PackageSets.ID_INFINITYX35, tested = false)
+    /** LineageOS 23 (the Galaxy A53 5G's own Android 16 QPR0 GSI), verified on an SM-A536E. */
+    private val LINEAGE23_CHOICE = ImageChoice(Images.ID_LINEAGE23, PackageSets.ID_LINEAGE23, testedModels = setOf(MODEL_A536E))
+
+    /** Project Infinity-X 3.5 (Android 16 QPR0 / BP2A VANILLA EXT4 GSI), verified on an SM-A536E. */
+    private val INFINITYX35_CHOICE = ImageChoice(Images.ID_INFINITYX35, PackageSets.ID_INFINITYX35, testedModels = setOf(MODEL_A536E))
+
+    /** Evolution X 11.1 (Android 16 QPR0 treble GSI with GApps), verified on an SM-A536E (2.0.1, session 08936c88). */
+    private val EVOX_CHOICE = ImageChoice(Images.ID_EVOX, PackageSets.ID_EVOX, testedModels = setOf(MODEL_A536E))
 
     /** The Switch tick for [ID_NOTE_EXPECT_NO_START]. */
     fun expectNoStartAck(system: String = Images.OTHER_SYSTEM): String =
@@ -100,7 +122,7 @@ object Profiles {
         codename = "a53x",
         socModel = "s5e8825",
         form = FormFactor.BAR,
-        choices = listOf(LINEAGE23_CHOICE, INFINITYX35_CHOICE),
+        choices = listOf(LINEAGE23_CHOICE, INFINITYX35_CHOICE, EVOX_CHOICE),
         notes = emptyList(),
     )
 

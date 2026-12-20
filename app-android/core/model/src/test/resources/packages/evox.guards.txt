@@ -1,0 +1,12 @@
+# framework overlays built by scripts/make-overlays.sh with the storage, installd, power, sysrq, weaver, biometric, gatekeeper, pdb, apexd, appid15000, nousers, nativeservices, wipesecrets and ksuappid guards, and the secims carve-out (com.sec.imsservice kept in android.uid.system from /system_ext/priv-app/OneOSSecIms only)
+# guest local lock: local_lock (patches/guest_local_lock.py, OneOSGuestLock)
+# guest vold name: gvld (vold_patched, service.incremental_patched.so and services_patched.jar)
+# framework_patched.jar: the image's framework.jar with One UI's camera transaction codes (patches/pixel_camera_abi.py) and One UI's public camera IDs only in getCameraIdList (patches/guest_hidden_camera_ids.py)
+# telephony-common_patched.jar: the SMS service centre as an international number (patches/guest_smsc_international.py); SEND_SMS error 66 (sent, no result payload) counted as sent (patches/guest_sms_invalid_response.py); PHH ISehRadio bypassed (patches/guest_no_phh_sehradio.py)
+# libcamera_client_patched.so, libcameracompatbilityinfo_patched.so: the native camera client with One UI's codes (patches/pixel_camera_native.py)
+4444898281ee04ffbcce45a15d4f445b44db556c919e33f1045509b3942c82c3  services_patched.jar
+65a2b10cc3415504856c69c0990844b73be23380d3823f03f9acbc52242191f3  vold_patched
+0c1d64a951b27b1c02fedb84e758e07e300c13709046efe5e0aae66e20dab941  service.incremental_patched.so
+a4cffb0009de6ae02d765324afed99c69c4d562a8157b4cd3b325b946853da06  telephony-common_patched.jar
+a5f8ced148a94146438667ddc4eb98f66e9307741160b1435adf5ebba4ae4f8a  libcamera_client_patched.so
+3e345d0a890480d3b4edbcdd31c8d62fec82b20f0c04966999209e4f00051958  framework_patched.jar

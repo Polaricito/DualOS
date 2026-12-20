@@ -20,17 +20,15 @@ data class ImageRef(
     /** "Find X9 Ultra": tells the builds of one system apart in technical messages. */
     val shortName: String,
     /**
-     * The system's name as the user sees it, `{system}` in every plain text:
-     * "ColorOS 17", "Pixel 11 Fold". Brand names live only here, in the
-     * credits and in the legal line.
+     * The system's name as the user sees it, `{system}` in every plain text, with no version
+     * number (2.0.2): "LineageOS", "Evolution X". The version is in [blurb]. Brand names live
+     * only here, in the credits and in the legal line.
      */
     val name: String,
     /** Tells two images of the same [name] apart on the cards: "Find N6 global build", "Find X9 Ultra build"; null = none needed. */
     val variant: String?,
-    /** One line for its card: "Google's Pixel software." */
+    /** One line for its card, the only place the version is named: "LineageOS 23, the latest for Android 16 QPR0. …" */
     val blurb: String,
-    /** The shared link "Download" opens in the browser (no in-app download yet); null = none. */
-    val downloadUrl: String?,
     /** Guest SDK; must equal the host's (a guest shares One UI's system services). */
     val sdk: Int,
     val buildId: String,
@@ -66,11 +64,13 @@ data class ImageRef(
     val family: SystemFamily,
 ) {
     /**
-     * The image's own download on the SourceForge mirror (0.4.59, project oneos-mirror, folder
-     * images/): one file, resumable, from a mirror near the user. [downloadUrl] (the Drive
-     * folder) stays the fallback.
+     * The image's own download for [model] (2.0.2): an asset of DualOS's image release for that
+     * model ([DualOsLinks.imagesTag]), one file, resumable.
      */
-    val mirrorUrl: String get() = "${Images.MIRROR_FILES_URL}$gzName/download"
+    fun downloadUrl(model: String?): String = DualOsLinks.imageDownload(this, model)
+
+    /** The release page with every image for [model], the fallback to [downloadUrl]. */
+    fun releaseUrl(model: String?): String = DualOsLinks.imagesPage(model)
 
     /**
      * A launch may hide Google services (`ONEOS_GUEST_HIDE_GMS=1`, [SessionEnv],
@@ -102,17 +102,8 @@ data class ImageRef(
  * Ultra IN build (`coloros17-findx9u-in`); 0.4.11 takes it again.
  */
 object Images {
-    /**
-     * The owner's shared folder the images are downloaded from (owner, 2026-10-24: no in-app download yet).
-     * 0.4.41: the owner's Google Drive ("safer and easier for users"); 0.4.42: every image is there
-     * (scripts/gofile-to-drive.py checked each against its pinned size and SHA-256).
-     */
-    const val SHARED_FOLDER_URL = "https://drive.google.com/drive/folders/1KuyNegquzVGxX3WfqyjQW5NErAYNEsUv"
-    /** The SourceForge mirror's image folder (0.4.59); [ImageRef.mirrorUrl] adds `<gzName>/download`. */
-    const val MIRROR_FILES_URL = "https://sourceforge.net/projects/oneos-mirror/files/images/"
-
-    /** The gofile folder every image up to 0.4.40 was uploaded to; a manual mirror now, not linked from the app. */
-    const val GOFILE_FOLDER_URL = "https://github.com/Polaricito/DualOS#supported-systems"
+    /** Where an image has run: the profile and the model ([Profiles.MODEL_A536E]). */
+    private const val TESTED_A536E = "Galaxy A53 5G (${Profiles.MODEL_A536E})"
 
     /** What fixed texts say when no image is known: they never name a system. */
     const val OTHER_SYSTEM = "the other system"
@@ -122,6 +113,9 @@ object Images {
 
     /** Starts with "infinityx35": switcher/assets/boot_status.sh names the boot splash from it. */
     const val ID_INFINITYX35 = "infinityx35-gsi"
+
+    /** Starts with "evox": switcher/assets/boot_status.sh names the boot splash from it. */
+    const val ID_EVOX = "evox-gsi"
 
     /** Where root stages the unpacked image. */
     const val STAGE_NAME = "system.raw"
@@ -141,19 +135,18 @@ object Images {
     val LINEAGE23 = ImageRef(
         id = ID_LINEAGE23,
         label = "LineageOS 23, Galaxy A53 5G GSI",
-        shortName = "Galaxy A53 5G",
-        name = "LineageOS 23",
+        shortName = "LineageOS",
+        name = "LineageOS",
         variant = null,
-        blurb = "LineageOS for the Galaxy A53 5G (Android 16). Experimental. Google apps come from One UI.",
-        downloadUrl = SHARED_FOLDER_URL,
+        blurb = "LineageOS 23, the last release on Android 16 QPR0. Google apps come from One UI.",
         sdk = 36,
         buildId = "BP2A.250805.005",
-        gzName = "OneOS_LineageOS23_GalaxyA53.img.gz",
+        gzName = "DualOS_LineageOS23_GalaxyA53.img.gz",
         gzBytes = 1_250_952_887L,
         gzSha256 = "b6159d3055c66ae2ab5578010a094f2aab96fec35917d837b698a6ec5edaf6e7",
         rawBytes = 2_685_145_088L,
         rawSha256 = "c92d7d5f9962ebc2a93ff4ef4cd155aca254399687f6907593fbf6931c9991fe",
-        testedOn = "Galaxy A53 5G",
+        testedOn = TESTED_A536E,
         cpuRequired = emptyList(),
         cpuUsedByApps = emptyList(),
         googleServices = true,
@@ -169,11 +162,10 @@ object Images {
     val INFINITYX35 = ImageRef(
         id = ID_INFINITYX35,
         label = "Project Infinity-X 3.5, Galaxy A53 5G GSI",
-        shortName = "Infinity-X 3.5",
-        name = "Infinity-X 3.5",
+        shortName = "Infinity-X",
+        name = "Infinity-X",
         variant = null,
-        blurb = "Project Infinity-X 3.5 for the Galaxy A53 5G (Android 16 QPR0). Experimental. Google apps come from One UI.",
-        downloadUrl = SHARED_FOLDER_URL,
+        blurb = "Infinity-X 3.5, the last release on Android 16 QPR0. Google apps come from One UI.",
         sdk = 36,
         buildId = "BP2A.250805.005",
         gzName = "DualOS_InfinityX35_GalaxyA53.img.gz",
@@ -181,12 +173,41 @@ object Images {
         gzSha256 = "09b1b93e24ad5d76ecbb269bdfd03031c735603a368a84aa87a2399bccdf29e3",
         rawBytes = 3_027_066_880L,
         rawSha256 = "98e3b7afada0145326ad9ba8eaf412fefd8e081ad715d621196feafa2adad23f",
-        testedOn = null,
+        testedOn = TESTED_A536E,
         cpuRequired = emptyList(),
         cpuUsedByApps = emptyList(),
         googleServices = true,
         presentsGms = false,
         family = SystemFamily.INFINITYX,
+    )
+
+    /**
+     * Evolution X 11.1 (EvolutionX-16.0-20250902--11.1-Unofficial; papacu's TrebleDroid treble GSI with GApps,
+     * Android 16 QPR0 / BP2A.250605.031.A2, SDK 36, security patch 2025-08-01, userdebug): has run on an SM-A536E (2.0.1). The image
+     * carries its own Google apps as ordinary product apps (PrebuiltGmsCore, Phonesky), not as a gmssystem
+     * payload, so [presentsGms] is false and guest_google.sh leaves it out of the sets that take One UI's Google
+     * (docs/new-guest-systems.md). Built from a repack of Evox-gapps-treble_arm64-ab-20250902.img.xz.
+     */
+    val EVOX = ImageRef(
+        id = ID_EVOX,
+        label = "Evolution X 11.1, Galaxy A53 5G GSI",
+        shortName = "Evolution X",
+        name = "Evolution X",
+        variant = null,
+        blurb = "Evolution X 11.1, the last release on Android 16 QPR0. Comes with its own Google apps.",
+        sdk = 36,
+        buildId = "BP2A.250605.031.A2",
+        gzName = "DualOS_EvolutionX_GalaxyA53.img.gz",
+        gzBytes = 2_019_695_532L,
+        gzSha256 = "3ecef61fcde5df533610f1354bd11216d8d482859fea3de5ca1963a23d5c6bf5",
+        rawBytes = 3_949_060_096L,
+        rawSha256 = "de6d522f4eb50351480ee02000f9cbf32893d6d954328589e4d20b9c245143cd",
+        testedOn = TESTED_A536E,
+        cpuRequired = emptyList(),
+        cpuUsedByApps = emptyList(),
+        googleServices = true,
+        presentsGms = false,
+        family = SystemFamily.EVOX,
     )
 
     /**
@@ -196,7 +217,7 @@ object Images {
      */
     val DATA_UPGRADES: Map<String, String> = emptyMap()
 
-    val ALL: List<ImageRef> = listOf(LINEAGE23, INFINITYX35)
+    val ALL: List<ImageRef> = listOf(LINEAGE23, INFINITYX35, EVOX)
 
     fun byId(id: String, images: List<ImageRef> = ALL): ImageRef? = images.firstOrNull { it.id == id }
 

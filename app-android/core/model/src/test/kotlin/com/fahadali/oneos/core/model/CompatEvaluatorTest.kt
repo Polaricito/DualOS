@@ -13,12 +13,21 @@ class CompatEvaluatorTest {
     private fun CompatReport.level(id: String): Level? = find(id)?.level
 
     @Test
+    fun otherA53VariantIsExperimental() {
+        // SM-A536B: same profile, other firmware; no session has run on one yet.
+        val r = eval(Fixtures.a53(model = "SM-A536B"))
+        assertNull(r.find("tested-model"))
+        assertEquals(Level.WARN, r.level("untested-model"))
+        assertTrue(r.find("untested-model")!!.detail.contains("SM-A536B"))
+    }
+
+    @Test
     fun a53WithKernelSuUncheckedIsCompatible() {
         val r = eval(Fixtures.a53())
         assertEquals(Verdict.COMPATIBLE, r.verdict)
         assertEquals(Level.OK, r.level("tested-model"))
-        assertEquals("Has run on the Galaxy A53 5G: LineageOS 23.", r.find("tested-model")!!.detail)
-        assertEquals("Has run on: LineageOS 23 on the Galaxy A53 5G.", CompatEvaluator.TESTED_SCOPE)
+        assertEquals("Has run on the Galaxy A53 5G: LineageOS; Infinity-X; Evolution X.", r.find("tested-model")!!.detail)
+        assertEquals("Has run on: LineageOS on the Galaxy A53 5G (SM-A536E); Infinity-X on the Galaxy A53 5G (SM-A536E); Evolution X on the Galaxy A53 5G (SM-A536E).", CompatEvaluator.TESTED_SCOPE)
         assertEquals(Level.OK, r.level("soc-exynos"))
         assertEquals(Level.OK, r.level("sdk-package"))
         assertEquals(Level.OK, r.level("free-space"))

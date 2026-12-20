@@ -1,2 +1,2 @@
 # DualOS Galaxy A53 5G series
-a53 lineage23 infinityx35
+a53 lineage23 infinityx35 evox

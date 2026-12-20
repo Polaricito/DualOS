@@ -21,7 +21,13 @@
           "image": "infinityx35-gsi",
           "label": "Project Infinity-X 3.5, Galaxy A53 5G GSI",
           "set": "infinityx35",
-          "tested": false
+          "tested": true
+        },
+        {
+          "image": "evox-gsi",
+          "label": "Evolution X 11.1, Galaxy A53 5G GSI",
+          "set": "evox",
+          "tested": true
         }
       ]
     }

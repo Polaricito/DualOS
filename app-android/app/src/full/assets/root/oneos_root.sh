@@ -137,7 +137,7 @@ SPLASH_COMPONENT=com.dualos.a53/com.fahadali.oneos.ui.GapSplashActivity
 OLD_SWITCHER=com.wewaffles.onelineage
 IMAGE_SDK=36
 # Android 16 (SDK 36) images for Galaxy A53 5G (One UI 8.0).
-IMAGES_SDK36="lineage23-gsi infinityx35-gsi"
+IMAGES_SDK36="lineage23-gsi infinityx35-gsi evox-gsi"
 # SHA-256 of the method lines of switcher/patches/host_installd.txt: the
 # installd codes the guard jars carry (InstalldExpected.SHA256).
 INSTALLD_SHA=791e52c441b62944f88244a2610b9433c869c9c3916a49f43d14552de82280f2
@@ -151,11 +151,13 @@ SCRIPTS="guest_runtime.sh guest_root guest_zygiskd guest_zygisk_ptrace guest_zyg
 SET_LINEAGE23="services_patched.jar framework_patched.jar vold_patched service.incremental_patched.so libcamera_client_patched.so telephony-common_patched.jar guards.txt oneos-telephony.jar oneos-telephony.sha256 OneOSPhoneInjection.apk OneOSGuest.apk OneOSPixelStatusBar.apk OneOSFoldCutout.apk OneOSTabletQs.apk oneos-apex-requires.txt art_payload.img i18n_payload.img runtime_payload.img sdkext_payload.img crashrecovery_payload.img extservices_payload.img permission_payload.img wifi_payload.img appsearch_payload.img mediaprovider_payload.img adservices_payload.img rkpd_payload.img healthfitness_payload.img ondevicepersonalization_payload.img configinfrastructure_payload.img bt_payload.img nfcservices_payload.img conscrypt_payload.img profiling_payload.img OneOSPixelDoze.apk samcam_a.tar samcam_bar.tar"
 # Project Infinity-X 3.5 (Android 16 QPR0 / BP2A VANILLA EXT4 GSI): no Google payload (One UI's Google apps, guest_google.sh).
 SET_INFINITYX35="services_patched.jar framework_patched.jar vold_patched service.incremental_patched.so libcamera_client_patched.so telephony-common_patched.jar guards.txt oneos-telephony.jar oneos-telephony.sha256 OneOSPhoneInjection.apk OneOSGuest.apk OneOSPixelStatusBar.apk OneOSFoldCutout.apk OneOSTabletQs.apk oneos-apex-requires.txt art_payload.img i18n_payload.img runtime_payload.img sdkext_payload.img crashrecovery_payload.img extservices_payload.img permission_payload.img wifi_payload.img appsearch_payload.img mediaprovider_payload.img adservices_payload.img rkpd_payload.img healthfitness_payload.img ondevicepersonalization_payload.img configinfrastructure_payload.img bt_payload.img nfcservices_payload.img conscrypt_payload.img profiling_payload.img OneOSPixelDoze.apk samcam_a.tar samcam_bar.tar"
+# Evolution X 11.1 (Android 16 QPR0 treble GSI with GApps): its own Google apps (no Samsung Camera bundles: its guest_prepare.sh farm/bind path broke the host).
+SET_EVOX="services_patched.jar framework_patched.jar vold_patched service.incremental_patched.so libcamera_client_patched.so telephony-common_patched.jar guards.txt oneos-telephony.jar oneos-telephony.sha256 OneOSPhoneInjection.apk OneOSGuest.apk OneOSPixelStatusBar.apk OneOSFoldCutout.apk OneOSTabletQs.apk oneos-apex-requires.txt art_payload.img i18n_payload.img runtime_payload.img sdkext_payload.img crashrecovery_payload.img extservices_payload.img permission_payload.img wifi_payload.img appsearch_payload.img mediaprovider_payload.img adservices_payload.img rkpd_payload.img healthfitness_payload.img ondevicepersonalization_payload.img configinfrastructure_payload.img bt_payload.img nfcservices_payload.img conscrypt_payload.img profiling_payload.img OneOSPixelDoze.apk"
 # Host /data trees of switcher/assets/bridges.sh (relative to /data).
 BRIDGE_HOSTS="app app-staging user user_de dalvik-cache misc/profiles data media misc/user misc_ce/0/sdksandbox misc_de/0/sdksandbox misc_ce/0/rollback misc_de/0/rollback resource-cache"
 ENV_KEYS="ONEOS_APP ONEOS_PROFILE ONEOS_SPLASH_COMPONENT ONEOS_WALLPAPER_PROBE ONEOS_RECORD ONEOS_LOGCAT ONEOS_GUEST_FORM ONEOS_GUEST_FOLD ONEOS_COVER_TSP ONEOS_GUEST_FOLD_CONTINUE ONEOS_GUEST_UNFOLD_PORTRAIT ONEOS_GUEST_COMPACT_WINDOW ONEOS_GUEST_WALLPAPER_GRID ONEOS_GUEST_HIDE_GMS ONEOS_HEAT_CAP ONEOS_GUEST_SEC_IMS ONEOS_GUEST_EDM_STUB ONEOS_VERBOSE_BOOT ONEOS_FULL_LOGS ONEOS_GUEST_NFC ONEOS_GUEST_SDCARD ONEOS_GUEST_BLUR ONEOS_RETURN_MODE"
 # Images whose Google services a session may hide (ONEOS_GUEST_HIDE_GMS=1; ImageRef.gmsHideable).
-IMAGES_GMS="lineage23-gsi infinityx35-gsi"
+IMAGES_GMS="lineage23-gsi infinityx35-gsi evox-gsi"
 
 # <id>: <model prefix> <codename> <SoC> <form>. DualOS: Galaxy A53 5G exclusive.
 profile_info() {
@@ -172,6 +174,7 @@ profile_set() {
     case "$1 $2" in
         "a53 lineage23-gsi") echo lineage23 ;;
         "a53 infinityx35-gsi") echo infinityx35 ;;
+        "a53 evox-gsi") echo evox ;;
         *) return 1 ;;
     esac
 }
@@ -186,6 +189,7 @@ image_raw() {
     case "$1" in
         lineage23-gsi) echo "2685145088 c92d7d5f9962ebc2a93ff4ef4cd155aca254399687f6907593fbf6931c9991fe" ;;
         infinityx35-gsi) echo "3027066880 98e3b7afada0145326ad9ba8eaf412fefd8e081ad715d621196feafa2adad23f" ;;
+        evox-gsi) echo "3949060096 de6d522f4eb50351480ee02000f9cbf32893d6d954328589e4d20b9c245143cd" ;;
         *) return 1 ;;
     esac
 }
@@ -194,6 +198,7 @@ set_files() {
     case "$1" in
         lineage23) echo "$SET_LINEAGE23" ;;
         infinityx35) echo "$SET_INFINITYX35" ;;
+        evox) echo "$SET_EVOX" ;;
         *) return 1 ;;
     esac
 }
@@ -203,6 +208,7 @@ set_image() {
     case "$1" in
         lineage23) echo lineage23-gsi ;;
         infinityx35) echo infinityx35-gsi ;;
+        evox) echo evox-gsi ;;
         *) return 1 ;;
     esac
 }
@@ -213,6 +219,7 @@ image_family() {
     case "$1" in
         lineage23-gsi) echo lineage ;;
         infinityx35-gsi) echo infinityx ;;
+        evox-gsi) echo evox ;;
         *) return 1 ;;
     esac
 }
@@ -223,6 +230,9 @@ data_family() {
     pk="$STAGE/data/system/packages.xml"
     if grep -q -s -F "com.infinity." "$pk"; then
         echo infinityx
+    # Evolution X (Lineage-based as well): before LineageOS.
+    elif grep -q -s -F "org.evolution." "$pk"; then
+        echo evox
     # LineageOS (0.5.06): its packages without Infinity-X's packages (Infinity-X is
     # Lineage-based, so it is checked first).
     elif grep -q -s -F "org.lineageos." "$pk"; then

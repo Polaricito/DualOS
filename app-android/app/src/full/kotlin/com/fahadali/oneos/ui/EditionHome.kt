@@ -607,7 +607,7 @@ internal object EditionHome {
                 badgeText = stringResource(R.string.catalog_switch)
                 badgeColor = MaterialTheme.colorScheme.secondary
             }
-            profile?.choice(image.id)?.tested == true -> {
+            profile?.choice(image.id)?.testedOn(android.os.Build.MODEL) == true -> {
                 badgeText = stringResource(R.string.catalog_optimised)
                 badgeColor = MaterialTheme.colorScheme.primary
             }
@@ -741,14 +741,12 @@ internal object EditionHome {
                             } else {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.systems_download)) },
-                                    onClick = { menuOpen = false; SystemsNav.open(a, image.mirrorUrl) },
+                                    onClick = { menuOpen = false; SystemsNav.open(a, image.downloadUrl(android.os.Build.MODEL)) },
                                 )
-                                image.downloadUrl?.let { drive ->
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.systems_download_drive)) },
-                                        onClick = { menuOpen = false; SystemsNav.open(a, drive) },
-                                    )
-                                }
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.systems_download_drive)) },
+                                    onClick = { menuOpen = false; SystemsNav.open(a, image.releaseUrl(android.os.Build.MODEL)) },
+                                )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.systems_have_file)) },
                                     onClick = { menuOpen = false; onPickFile() },

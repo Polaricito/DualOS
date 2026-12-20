@@ -59,6 +59,8 @@ val packageSets: Map<String, Pair<File, List<String>>> = linkedMapOf(
     // Project Infinity-X 3.5 (Galaxy A53 5G): Doze-off VANILLA EXT4 GSI of 2026-04-04
     // (Android 16 QPR0, SDK 36, BP2A.250805.005).
     "infinityx35" to (File(repoRoot, "out/overlays_infinityx35_r1") to listOf("tethering_payload.img", "cellbroadcast_payload.img")),
+    // Evolution X 11.1 (Galaxy A53 5G): treble GSI with GApps of 2025-09-02 (Android 16 QPR0, SDK 36), untested.
+    "evox" to (File(repoRoot, "out/overlays_evox_r1") to listOf("tethering_payload.img", "cellbroadcast_payload.img")),
 )
 // The series downloads (0.4.25): -Poneos.series=<id> packs only the sets that
 // app-android/packages/series.txt lists for it (ApkSeries keeps the same lists,

@@ -94,7 +94,7 @@
     <string name="logs_share_chooser">Send the session logs to the DualOS team</string>
     <string name="logs_cat_bundle">Session logs</string>
     <string name="logs_send_title">Send the logs to the DualOS team</string>
-    <string name="logs_send_summary">Share sends the zip below. Personal data was removed as the logs were read; tap any file to see exactly what is in it.</string>
+    <string name="logs_send_summary">Report on GitHub saves the zip below to Downloads and opens a DualOS issue for your model; attach the zip there. Personal data was removed as the logs were read; tap any file to see exactly what is in it.</string>
     <string name="logs_delete_title">Delete these logs from this phone</string>
     <string name="logs_delete_summary">Removes the zip and its folder from DualOS\'s storage. The phone\'s own copies in the stage folder stay.</string>
     <string name="logs_delete_confirm">Delete the session logs?</string>
@@ -196,4 +196,8 @@
     <string name="send_tg_join_title">Join the DualOS group</string>
     <string name="send_tg_join_summary">Reports are for members of the DualOS group. Join, then send again.</string>
     <string name="send_tg_no_app">No app could open the link</string>
+    <string name="report_github">Report on GitHub</string>
+    <string name="report_github_save_first">Save the logs to Downloads first, then attach them to the GitHub issue that opens.</string>
+    <string name="report_github_no_browser">No browser to open GitHub.</string>
+    <string name="report_github_attach">Saved. Attach %1$s from Downloads to the issue.</string>
 </resources>

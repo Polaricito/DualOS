@@ -150,6 +150,9 @@ object PackageSets {
     /** Project Infinity-X 3.5, Android 16 QPR0 / BP2A VANILLA EXT4 GSI. */
     const val ID_INFINITYX35 = "infinityx35"
 
+    /** Evolution X 11.1, Android 16 QPR0 treble GSI with GApps (untested). */
+    const val ID_EVOX = "evox"
+
     /** Never mounted (guest_prepare.sh only keeps the host module); left out of every set. */
     const val TETHERING = "tethering_payload.img"
 
@@ -231,7 +234,23 @@ object PackageSets {
         hasReturnApp = true,
     )
 
-    val ALL: List<PackageSet> = listOf(LINEAGE23, INFINITYX35)
+    /**
+     * Evolution X 11.1 (BP2A.250605.031.A2), from out/overlays_evox_r1 built with scripts/make-overlays.sh
+     * (2026-12-18, apktool 3.0.3, debug-signed RROs and guest app). No samcam_a.tar / samcam_bar.tar: binding them onto this image's
+     * farmed /system failed (floating_feature.xml) and the cleanup broke the host, so Samsung Camera stays off.
+     * The guest app and the RROs are signed with a local debug key.
+     */
+    val EVOX = PackageSet(
+        id = ID_EVOX,
+        imageId = Images.ID_EVOX,
+        sourceDir = "out/overlays_evox_r1",
+        files = a16VanillaFiles().filterNot { it.name.startsWith("samcam_") },
+        omitted = listOf(TETHERING, CELLBROADCAST),
+        approxBytes = 432_210_158L,
+        hasReturnApp = true,
+    )
+
+    val ALL: List<PackageSet> = listOf(LINEAGE23, INFINITYX35, EVOX)
 
     fun byId(id: String, sets: List<PackageSet> = ALL): PackageSet? = sets.firstOrNull { it.id == id }
 }

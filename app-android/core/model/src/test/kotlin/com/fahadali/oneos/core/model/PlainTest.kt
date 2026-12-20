@@ -109,7 +109,7 @@ class PlainTest {
         assertEquals(FixAction.NONE, of(SwitchGates.ID_STAGE, SwitchGates.R_STAGE_MOUNTED).action)
         assertEquals(FixAction.OPEN_OLD_SWITCHER_INFO, of(SwitchGates.ID_OLD_SWITCHER, SwitchGates.R_OLD_SWITCHER_INSTALLED).action)
         assertEquals(FixAction.UPDATE, of(SwitchGates.ID_IMAGE, SwitchGates.R_IMAGE_OTHER_VERSION).action)
-        assertEquals("Finish updating LineageOS 23", of(SwitchGates.ID_IMAGE, SwitchGates.R_IMAGE_OTHER_VERSION).title)
+        assertEquals("Finish updating LineageOS", of(SwitchGates.ID_IMAGE, SwitchGates.R_IMAGE_OTHER_VERSION).title)
         assertTrue(of(SwitchGates.ID_IMAGE, SwitchGates.R_IMAGE_OTHER_VERSION).line.contains("No download"))
         assertFalse(of(SwitchGates.ID_IMAGE, SwitchGates.R_IMAGE_OTHER_VERSION, pf = PlainFacts(installedReusable = false)).line.contains("No download"))
         assertEquals(FixAction.REPAIR, of(SwitchGates.ID_IMAGE, SwitchGates.R_IMAGE_FILES_CHANGED).action)
@@ -127,7 +127,7 @@ class PlainTest {
         assertEquals("DualOS needs a rooted phone", of(SwitchGates.ID_ROOT, SwitchGates.R_ROOT_NO_SU).title)
         // Space: what is missing, from the facts.
         val space = of(SwitchGates.ID_SPACE, SwitchGates.R_SPACE_SETUP, pf = PlainFacts(freeBytes = 15_000_000_000, needBytes = 22_100_000_000))
-        assertEquals("Free up 7.1 GB to set up LineageOS 23", space.title)
+        assertEquals("Free up 7.1 GB to set up LineageOS", space.title)
         assertEquals("It needs about 22.1 GB; you have 15.0 GB.", space.line)
         assertEquals(FixAction.FREE_UP_SPACE, space.action)
         assertEquals(

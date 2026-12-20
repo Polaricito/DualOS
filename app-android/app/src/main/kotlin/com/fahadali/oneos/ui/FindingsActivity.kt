@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -47,7 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.fahadali.oneos.BuildConfig
 import com.fahadali.oneos.R
+import com.fahadali.oneos.core.model.DualOsLinks
 import com.fahadali.oneos.core.model.FindingsBuilder
+import com.fahadali.oneos.core.model.Images
 import com.fahadali.oneos.core.model.Units
 import com.fahadali.oneos.probe.ProbeSession
 import com.fahadali.oneos.report.ReportSender
@@ -85,14 +88,26 @@ class FindingsActivity : AppCompatActivity() {
     private var viewerBody: String? by mutableStateOf(null)
     private var showDeleteConfirm: Boolean by mutableStateOf(false)
 
+    /** Report on GitHub: open the issue once the zip is saved to Downloads (2.0.2). */
+    private var issueAfterSave = false
+    private var issueSummary: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
-        saveLauncher = registerForActivityResult(CreateZipDocument()) { uri -> if (uri != null) saveTo(uri) }
+        saveLauncher = registerForActivityResult(CreateZipDocument()) { uri ->
+            if (uri != null) {
+                saveTo(uri)
+            } else if (issueAfterSave) {
+                issueAfterSave = false
+                Toast.makeText(this, R.string.report_github_save_first, Toast.LENGTH_LONG).show()
+            }
+        }
         super.onCreate(savedInstanceState)
 
         val zip = bundleZip()
         val folder = zip?.let { ProbeSession.folderOf(it) }
         val summaryText = folder?.let { File(it, FindingsBuilder.SUMMARY).takeIf(File::isFile)?.readText() }
+        issueSummary = summaryText
         val redactionFile = folder?.let { File(it, FindingsBuilder.REDACTION).takeIf(File::isFile) }
         val redactionHeadline: String?
         val redactionCounts: String?
@@ -157,6 +172,18 @@ class FindingsActivity : AppCompatActivity() {
                                     Text(stringResource(R.string.findings_send_team))
                                 }
                             }
+                            if (!ReportSender.offered) {
+                                Button(
+                                    onClick = {
+                                        issueAfterSave = true
+                                        saveLauncher.launch(zip.name)
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(16.dp),
+                                ) {
+                                    Text(stringResource(R.string.report_github))
+                                }
+                            }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -170,7 +197,7 @@ class FindingsActivity : AppCompatActivity() {
                                         Text(stringResource(R.string.findings_share))
                                     }
                                 } else {
-                                    Button(
+                                    FilledTonalButton(
                                         onClick = { share(zip) },
                                         modifier = Modifier.weight(1f),
                                         shape = RoundedCornerShape(16.dp),
@@ -367,7 +394,41 @@ class FindingsActivity : AppCompatActivity() {
             }.isSuccess
             main.post {
                 Toast.makeText(app, if (ok) R.string.findings_saved else R.string.findings_save_failed, Toast.LENGTH_SHORT).show()
+                if (issueAfterSave) {
+                    issueAfterSave = false
+                    if (ok) openIssue(zip)
+                }
             }
+        }
+    }
+
+    /**
+     * A new issue on DualOS's repository with the logs' facts filled in: this phone's model and firmware
+     * (the variants differ, SM-A536B vs SM-A536E), the system, the app and the bundle's redacted summary.
+     * The user attaches the zip just saved to Downloads and submits it themselves.
+     */
+    private fun openIssue(zip: File) {
+        val summary = issueSummary?.trim().orEmpty()
+        val imageId = Regex("image ([a-z0-9.-]+)").find(summary)?.groupValues?.get(1)
+        val system = imageId?.let { Images.byId(it) }?.let { "${it.name} (${it.label})" } ?: imageId
+            ?: getString(if (isLogs) R.string.logs_title else R.string.findings_title)
+        val model = Build.MODEL.orEmpty().trim()
+        val url = DualOsLinks.newIssue(
+            title = "[${model.ifEmpty { "?" }}] ${imageId?.let { Images.byId(it)?.name } ?: system}: ",
+            fields = linkedMapOf(
+                "model" to model,
+                "firmware" to Build.VERSION.INCREMENTAL.orEmpty(),
+                "system" to system,
+                "app_version" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                "logs_file" to zip.name,
+                "summary" to summary.take(DualOsLinks.SUMMARY_MAX),
+            ),
+        )
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE))
+            Toast.makeText(this, getString(R.string.report_github_attach, zip.name), Toast.LENGTH_LONG).show()
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.report_github_no_browser, Toast.LENGTH_SHORT).show()
         }
     }
 

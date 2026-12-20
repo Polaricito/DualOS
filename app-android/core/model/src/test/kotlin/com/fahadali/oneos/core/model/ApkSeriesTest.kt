@@ -35,7 +35,7 @@ class ApkSeriesTest {
     @Test
     fun a53SeriesCarriesLineage23AndInfinityX35() {
         assertEquals(listOf(ApkSeries.A53), ApkSeries.entries)
-        assertEquals(setOf(PackageSets.ID_LINEAGE23, PackageSets.ID_INFINITYX35), ApkSeries.A53.setIds())
+        assertEquals(setOf(PackageSets.ID_LINEAGE23, PackageSets.ID_INFINITYX35, PackageSets.ID_EVOX), ApkSeries.A53.setIds())
     }
 
     @Test

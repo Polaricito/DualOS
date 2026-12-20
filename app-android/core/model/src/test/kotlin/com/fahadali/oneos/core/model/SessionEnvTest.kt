@@ -143,7 +143,7 @@ class SessionEnvTest {
             }
             assertTrue(SessionEnv.validate(text.replace("${SessionEnv.HIDE_GMS}=0\n", ""), image = Images.LINEAGE23).contains("${SessionEnv.HIDE_GMS} missing"))
         }
-        assertEquals(listOf(Images.LINEAGE23, Images.INFINITYX35), Images.ALL.filter { it.gmsHideable })
+        assertEquals(listOf(Images.LINEAGE23, Images.INFINITYX35, Images.EVOX), Images.ALL.filter { it.gmsHideable })
         assertEquals(
             listOf(
                 "ONEOS_GUEST_HIDE_GMS", "ONEOS_HEAT_CAP", "ONEOS_GUEST_SEC_IMS", "ONEOS_GUEST_EDM_STUB",

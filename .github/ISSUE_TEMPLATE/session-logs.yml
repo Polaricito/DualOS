@@ -1,0 +1,55 @@
+name: Session logs
+description: Share a DualOS session's logs (or the phone's findings) with the DualOS team.
+title: "[model] system: "
+labels: ["logs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        DualOS fills in the fields below when you tap **Report on GitHub**. Attach the `dualos-logs-….zip`
+        it saved to your Downloads (drag it into the box under "What happened", or tap "Paste, drop, or click to add files").
+        Personal data was removed from the logs when they were read; you can check every file in the app first.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The phone's model number (Settings › About phone). SM-A536B, SM-A536E, SM-A536U… run different firmware.
+      placeholder: SM-A536E
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: One UI firmware
+      description: The build number of One UI (Settings › About phone › Software information).
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: The system the session ran (LineageOS, Infinity-X, Evolution X).
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: DualOS version
+    validations:
+      required: true
+  - type: input
+    id: logs_file
+    attributes:
+      label: Logs file
+      description: The zip you attach below.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: The bundle's summary.txt, as DualOS filled it in.
+      render: text
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: What works, what doesn't, and what you did before it. Attach the logs zip here.
+    validations:
+      required: true

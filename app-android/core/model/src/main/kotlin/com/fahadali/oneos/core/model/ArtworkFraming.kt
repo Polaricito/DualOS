@@ -6,7 +6,8 @@ object ArtworkFraming {
     data class Transform(val scale: Float, val x: Float, val y: Float)
     fun heading(family: SystemFamily, wide: Boolean = false): Heading = when (family) {
         SystemFamily.INFINITYX -> Heading(.025f, .41f, .975f, .59f)
-        // LineageOS 23 / 24 and Evolution X cards frame around the central logo/wordmark.
+        // LineageOS and Evolution X cards frame around the central logo/wordmark (Evolution X's own art
+        // centres its name in the same box).
         SystemFamily.LINEAGE, SystemFamily.EVOX -> if (wide) Heading(.153f, .371f, .846f, .629f) else Heading(.153f, .406f, .845f, .594f)
     }
     fun transform(family: SystemFamily, sourceWidth: Int, sourceHeight: Int, width: Int, height: Int, reservedBottom: Float = 0f): Transform {

@@ -98,6 +98,7 @@ internal object EditionBeforeYouStart {
 @DrawableRes
 internal fun systemArtworkRes(family: SystemFamily?, header: Boolean = false): Int = when (family) {
     SystemFamily.INFINITYX -> if (header) R.drawable.os_infinity_header else R.drawable.os_infinity
+    SystemFamily.EVOX -> if (header) R.drawable.os_evox_header else R.drawable.os_evox
     else -> if (header) R.drawable.os_lineage_header else R.drawable.os_lineage
 }
 

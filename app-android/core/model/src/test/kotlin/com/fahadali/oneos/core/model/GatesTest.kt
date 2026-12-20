@@ -143,8 +143,17 @@ class GatesTest {
     }
 
     @Test
+    fun otherA53VariantNeedsTheUntestedTick() {
+        val r = eval(GatePhase.SWITCH, input(facts = Fixtures.a53(model = "SM-A536B")))
+        assertEquals(Level.WARN, r.level(SwitchGates.ID_PROFILE))
+        assertTrue(r.find(SwitchGates.ID_PROFILE)!!.finding.title.contains("SM-A536B"))
+        assertFalse(r.allows(emptySet()))
+        assertEquals(Level.OK, eval(GatePhase.SWITCH, input()).level(SwitchGates.ID_PROFILE))
+    }
+
+    @Test
     fun untestedAndCarrierAckWorkWhenSynthesized() {
-        val untested = a53.copy(choices = listOf(ImageChoice(lineage.id, set.id, tested = false)))
+        val untested = a53.copy(choices = listOf(ImageChoice(lineage.id, set.id)))
         val r = SwitchGates.evaluate(GatePhase.SWITCH, input().copy(stage = stage(p = untested)), listOf(untested))
         assertFalse(r.blocked)
         assertEquals(Level.WARN, r.level(SwitchGates.ID_PROFILE))

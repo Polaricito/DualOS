@@ -127,7 +127,7 @@ class HomeStateTest {
     fun eachStateHasItsButton() {
         val ready = decide(report())
         assertEquals(FixAction.SWITCH, ready.primary)
-        assertEquals("Switch to LineageOS 23", ready.primaryLabel)
+        assertEquals("Switch to LineageOS", ready.primaryLabel)
         assertEquals(lineage, ready.image)
         assertTrue(ready.primaryEnabled)
 
@@ -143,7 +143,7 @@ class HomeStateTest {
 
         val update = decide(report(oldVersion))
         assertEquals(FixAction.UPDATE, update.primary)
-        assertEquals("Finish updating LineageOS 23", update.problem!!.title)
+        assertEquals("Finish updating LineageOS", update.problem!!.title)
 
         val nothingYet = decide(report(nothing, image = null))
         assertEquals(FixAction.CHOOSE_SYSTEM, nothingYet.primary)

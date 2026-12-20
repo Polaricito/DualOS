@@ -106,7 +106,7 @@ class StageStatusTest {
         val moved = "now ${image.rawBytes} 64773:9999:${image.rawBytes}:1792000001\nid ${image.rawBytes} ${image.rawSha256} 64773:1234:${image.rawBytes}:1792000000\n"
         assertTrue(problems(mapOf("stage.raw" to moved)).contains("system.raw changed since it was verified"))
         val wrongRaw = "now 1 x\nid 123 ${"0".repeat(64)} x\n"
-        assertTrue(problems(mapOf("stage.raw" to wrongRaw)).contains("system.raw is not the Galaxy A53 5G image"))
+        assertTrue(problems(mapOf("stage.raw" to wrongRaw)).contains("system.raw is not the LineageOS image"))
         val env = SessionEnv.generate(profile) + "ONEOS_RETURN_MAX=0\n"
         assertTrue(problems(mapOf("stage.env" to env)).any { it.contains("forbidden key ONEOS_RETURN_MAX") })
     }
@@ -170,6 +170,7 @@ class StageStatusTest {
     fun guestDataParsesLineageInfinityXAndLegacyOther() {
         assertEquals(GuestData.LINEAGEOS, status(prepared(mapOf("stage.guest" to "packages org.lineageos.\n"))).guest)
         assertEquals(GuestData.INFINITYX, status(prepared(mapOf("stage.guest" to "packages ${StageStatus.INFINITYX_WORD}\n"))).guest)
+        assertEquals(GuestData.EVOX, status(prepared(mapOf("stage.guest" to "packages org.lineageos.\npackages ${StageStatus.EVOX_WORD}\n"))).guest)
         assertEquals(GuestData.OTHER, status(prepared(mapOf("stage.guest" to "packages ${StageStatus.PIXEL_WORD}\n"))).guest)
         assertEquals(GuestData.OTHER, status(prepared(mapOf("stage.guest" to "packages com.oplus.\n"))).guest)
         assertEquals(GuestData.OTHER, status(prepared(mapOf("stage.guest" to ""))).guest)

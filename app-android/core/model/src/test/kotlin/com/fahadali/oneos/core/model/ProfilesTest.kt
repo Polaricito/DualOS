@@ -36,12 +36,17 @@ class ProfilesTest {
         assertEquals(FormFactor.BAR, a53.form)
         assertEquals(
             listOf(
-                ImageChoice(Images.ID_LINEAGE23, PackageSets.ID_LINEAGE23, tested = true),
-                ImageChoice(Images.ID_INFINITYX35, PackageSets.ID_INFINITYX35, tested = false),
+                ImageChoice(Images.ID_LINEAGE23, PackageSets.ID_LINEAGE23, testedModels = setOf("SM-A536E")),
+                ImageChoice(Images.ID_INFINITYX35, PackageSets.ID_INFINITYX35, testedModels = setOf("SM-A536E")),
+                ImageChoice(Images.ID_EVOX, PackageSets.ID_EVOX, testedModels = setOf("SM-A536E")),
             ),
             a53.choices,
         )
         assertTrue(a53.testedWithAnyImage && a53.enabled)
+        // Optimised only on the model sessions ran on; the other variants run other firmware.
+        assertTrue(a53.choices.all { it.testedOn("SM-A536E") && it.testedOn(" sm-a536e ") })
+        assertTrue(a53.choices.none { it.testedOn("SM-A536B") || it.testedOn(null) })
+        assertEquals(listOf("SM-A536E"), a53.testedModels)
         assertEquals(setOf(80000), Profiles.ONE_UI_SEEN)
         assertTrue(a53.notes.isEmpty())
     }

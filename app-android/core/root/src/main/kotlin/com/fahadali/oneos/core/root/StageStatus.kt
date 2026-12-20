@@ -353,6 +353,8 @@ data class StageStatus(
             val guest = when {
                 statuses["stage.guest"] != ProbeStatus.OK -> GuestData.NONE
                 guestLines.any { it == "packages $INFINITYX_WORD" } -> GuestData.INFINITYX
+                // Evolution X is Lineage-based too (its data also has org.lineageos. packages): before LineageOS.
+                guestLines.any { it == "packages $EVOX_WORD" } -> GuestData.EVOX
                 // Legacy/other OEM or non-LineageOS systems are treated as foreign data (OTHER), never silently kept.
                 guestLines.any { it == "packages $OXYGENOS_WORD" || it == "packages $ORIGINOS_WORD" ||
                     it == "packages com.oplus." || it == "packages com.coloros." ||
@@ -405,6 +407,9 @@ data class StageStatus(
 
         /** Infinity-X package prefix (e.g. com.infinity.updater, com.infinity.udfps.animations). */
         const val INFINITYX_WORD = "com.infinity."
+
+        /** Evolution X package prefix (org.evolution.updater, org.evolution.udfps.*). */
+        const val EVOX_WORD = "org.evolution."
 
         /** OnePlus's membership app (OxygenOS 16's my_stock/app/OPMemberShip). */
         const val OXYGENOS_WORD = "com.oneplus.membership"

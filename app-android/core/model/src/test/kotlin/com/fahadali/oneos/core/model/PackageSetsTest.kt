@@ -22,7 +22,9 @@ class PackageSetsTest {
 
     @Test
     fun lineage23AndInfinityX35SetsAsData() {
-        assertEquals(listOf(PackageSets.LINEAGE23, PackageSets.INFINITYX35), PackageSets.ALL)
+        assertEquals(listOf(PackageSets.LINEAGE23, PackageSets.INFINITYX35, PackageSets.EVOX), PackageSets.ALL)
+        assertEquals(35, PackageSets.EVOX.files.size)
+        assertEquals(Images.ID_EVOX, PackageSets.EVOX.imageId)
         assertEquals("lineage23", lineage23.id)
         assertEquals(Images.ID_LINEAGE23, lineage23.imageId)
         assertEquals("out/overlays_lineage23_r1", lineage23.sourceDir)

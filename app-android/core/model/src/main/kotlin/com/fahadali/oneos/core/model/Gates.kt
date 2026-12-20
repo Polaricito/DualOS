@@ -451,14 +451,22 @@ object SwitchGates {
                 ),
             )
         }
-        // The chosen pair decides; with none yet (the image gate BLOCKs), the phone's record.
-        val tested = choice?.tested ?: p.testedWithAnyImage
+        // The chosen pair decides; with none yet (the image gate BLOCKs), the phone's record. Both on this
+        // model itself: the profile's other regional variants ship other firmware.
+        val tested = choice?.testedOn(f.model) ?: p.testedOn(f.model)
         if (!tested) {
-            val finding = if (image != null && p.testedWithAnyImage) {
+            val finding = if (p.testedWithAnyImage && !p.testedOn(f.model)) {
+                Finding(
+                    ID_PROFILE, Level.WARN, "First sessions on the ${f.model.trim()}",
+                    "${p.label} (${p.ids}): sessions have run on the ${p.testedModels.joinToString(" and ")}, not yet on " +
+                        "this model. Its firmware may differ, so DualOS treats every system on it as experimental.",
+                    R_PROFILE_UNTESTED,
+                )
+            } else if (image != null && p.testedWithAnyImage) {
                 Finding(
                     ID_PROFILE, Level.WARN, "First sessions of the ${image.shortName} image",
                     "${p.label} (${p.ids}): sessions have run on it with " +
-                        p.choices.filter { it.tested }.joinToString(" and ") { Images.byId(it.imageId)?.shortName ?: it.imageId } +
+                        p.choices.filter { it.testedOn(f.model) }.joinToString(" and ") { Images.byId(it.imageId)?.shortName ?: it.imageId } +
                         ", not yet with this image.",
                     R_PROFILE_UNTESTED,
                 )
@@ -472,7 +480,7 @@ object SwitchGates {
             return Gate(finding, if (switching) untestedAck(p, image, images) else null)
         }
         return Gate(
-            Finding(ID_PROFILE, Level.OK, "Tested phone: ${p.label}", "${p.ids}" + (image?.let { ", with the ${it.shortName} image." } ?: ".")),
+            Finding(ID_PROFILE, Level.OK, "Tested phone: ${p.label}", "${f.model.trim()} (${p.ids})" + (image?.let { ", with the ${it.shortName} image." } ?: ".")),
         )
     }
 

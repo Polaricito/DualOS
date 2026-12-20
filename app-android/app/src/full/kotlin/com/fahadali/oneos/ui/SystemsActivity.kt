@@ -245,7 +245,7 @@ open class SystemsActivity : AppCompatActivity() {
                                         badge = stringResource(
                                             when {
                                                 setUp -> R.string.systems_badge_ready
-                                                p?.choice(image.id)?.tested == true -> R.string.catalog_optimised
+                                                p?.choice(image.id)?.testedOn(android.os.Build.MODEL) == true -> R.string.catalog_optimised
                                                 else -> R.string.catalog_experimental
                                             },
                                         ),
@@ -400,7 +400,7 @@ internal object SystemsNav {
             if (label != null) {
                 when (plain.action) {
                     FixAction.CHOOSE_FILE -> b.setPositiveButton(label) { _, _ -> onRepick(cardId) }
-                    FixAction.DOWNLOAD_AGAIN -> (id.image ?: card)?.mirrorUrl?.let { url ->
+                    FixAction.DOWNLOAD_AGAIN -> (id.image ?: card)?.downloadUrl(android.os.Build.MODEL)?.let { url ->
                         b.setPositiveButton(label) { _, _ -> open(a, url) }
                     }
                     else -> Unit
@@ -425,7 +425,7 @@ internal object SystemsNav {
                     onHaveFile()
                 }
             }
-            .setNegativeButton(R.string.setup_download_no) { _, _ -> open(a, image.mirrorUrl) }
+            .setNegativeButton(R.string.setup_download_no) { _, _ -> open(a, image.downloadUrl(android.os.Build.MODEL)) }
             .setNeutralButton(android.R.string.cancel, null)
             .show()
     }

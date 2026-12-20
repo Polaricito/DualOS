@@ -16,7 +16,7 @@
     <string name="systems_badge_setting_up">Настройка</string>
     <string name="systems_use">Использовать эту</string>
     <string name="systems_download">Скачать</string>
-    <string name="systems_download_drive">Скачать с Google Drive</string>
+    <string name="systems_download_drive">Все загрузки для этой модели</string>
     <string name="systems_have_file">У меня есть файл</string>
     <string name="systems_set_up">Настроить %1$s</string>
     <string name="systems_show_progress">Показать ход</string>

@@ -78,7 +78,7 @@
     <string name="logs_share_chooser">Отправить журналы сеансов команде DualOS</string>
     <string name="logs_cat_bundle">Журналы сеансов</string>
     <string name="logs_send_title">Отправить журналы команде DualOS</string>
-    <string name="logs_send_summary">«Поделиться» отправляет архив ниже. Личные данные удалены при чтении журналов; нажмите на любой файл, чтобы увидеть, что в нём.</string>
+    <string name="logs_send_summary">«Сообщить на GitHub» сохраняет архив ниже в «Загрузки» и открывает задачу DualOS для вашей модели; прикрепите архив туда. Личные данные удалены при чтении журналов; нажмите на любой файл, чтобы увидеть, что в нём.</string>
     <string name="logs_delete_title">Удалить эти журналы с телефона</string>
     <string name="logs_delete_summary">Удаляет архив и его папку из памяти DualOS. Собственные копии телефона в папке stage остаются.</string>
     <string name="logs_delete_confirm">Удалить журналы сеансов?</string>
@@ -172,4 +172,8 @@
     <string name="send_tg_join_title">Вступите в группу DualOS</string>
     <string name="send_tg_join_summary">Отчёты принимаются только от участников группы DualOS. Вступите в неё и отправьте снова.</string>
     <string name="send_tg_no_app">Нет приложения, которое могло бы открыть ссылку</string>
+    <string name="report_github">Сообщить на GitHub</string>
+    <string name="report_github_save_first">Сначала сохраните журналы в «Загрузки», затем прикрепите их к открывшейся задаче на GitHub.</string>
+    <string name="report_github_no_browser">Нет браузера, чтобы открыть GitHub.</string>
+    <string name="report_github_attach">Сохранено. Прикрепите %1$s из «Загрузок» к задаче.</string>
 </resources>

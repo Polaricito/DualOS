@@ -63,6 +63,16 @@ HD=$(python3 -I "$ROOT/switcher/patches/samsung_highspeed_surfaces.py" "$WORK/fw
 for d in $HD; do
     case " $DIRS " in *" $d "*) ;; *) DIRS="$DIRS $d" ;; esac
 done
+# A guest whose camera app is not Samsung's (Evolution X's Aperture, no samcam in its set):
+# getCameraIdList lists only One UI's public IDs, as One UI's framework does, so the app is not
+# offered the IDs 20-99 that One UI's cameraserver refuses a third-party client
+# (switcher/patches/guest_hidden_camera_ids.py, ONEOS_HIDE_HIDDEN_CAMERA_IDS=1, 2026-12-19).
+if [ "${ONEOS_HIDE_HIDDEN_CAMERA_IDS:-0}" = 1 ]; then
+    HC=$(python3 -I "$ROOT/switcher/patches/guest_hidden_camera_ids.py" "$WORK/fw")
+    for d in $HC; do
+        case " $DIRS " in *" $d "*) ;; *) DIRS="$DIRS $d" ;; esac
+    done
+fi
 if [ -z "$DIRS" ]; then
     rm -f "$OUT/framework_patched.jar"
     sed -i '/ framework_patched\.jar$/d' "$OUT/guards.txt" 2>/dev/null || true
