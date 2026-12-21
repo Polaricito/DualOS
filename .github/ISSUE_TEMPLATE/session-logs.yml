@@ -6,9 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        DualOS fills in the fields below when you tap **Report on GitHub**. The one step left is the logs:
-        in **Logs zip**, tap **Paste, drop, or click to add files** under the box and pick the `dualos-logs-….zip`
-        DualOS saved to Downloads. Wait until its link appears in the box before you submit.
+        DualOS fills in the fields below when you tap **Report on GitHub**. The one step left is the logs zip:
+        under **Logs zip**, tap **Paste, drop, or click to add files**. On Android, choose **Photos & videos**
+        (it opens your files), go to **Download** and pick the `dualos-logs-….zip` named in the Summary below.
+        It is attached once a link like `[dualos-logs-….zip](https://github.com/user-attachments/files/…)` appears in the box.
         Personal data was removed from the logs when they were read; you can check every file in the app first.
   - type: input
     id: model
@@ -37,10 +38,11 @@ body:
     validations:
       required: true
   - type: textarea
-    id: logs_file
+    id: logs
     attributes:
       label: Logs zip
-      description: Tap "Paste, drop, or click to add files" under this box and pick the dualos-logs-….zip from Downloads. Keep the file name line DualOS wrote.
+      description: Tap "Paste, drop, or click to add files" under this box. On Android choose "Photos & videos" (it opens your files), then Download, then the dualos-logs-….zip. Typing its name does not attach it.
+      placeholder: The attachment link appears here once the zip is uploaded.
     validations:
       required: true
   - type: textarea
