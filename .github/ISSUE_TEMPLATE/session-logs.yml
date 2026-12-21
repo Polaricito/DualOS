@@ -6,8 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        DualOS fills in the fields below when you tap **Report on GitHub**. Attach the `dualos-logs-….zip`
-        it saved to your Downloads (drag it into the box under "What happened", or tap "Paste, drop, or click to add files").
+        DualOS fills in the fields below when you tap **Report on GitHub**. The one step left is the logs:
+        in **Logs zip**, tap **Paste, drop, or click to add files** under the box and pick the `dualos-logs-….zip`
+        DualOS saved to Downloads. Wait until its link appears in the box before you submit.
         Personal data was removed from the logs when they were read; you can check every file in the app first.
   - type: input
     id: model
@@ -35,11 +36,13 @@ body:
       label: DualOS version
     validations:
       required: true
-  - type: input
+  - type: textarea
     id: logs_file
     attributes:
-      label: Logs file
-      description: The zip you attach below.
+      label: Logs zip
+      description: Tap "Paste, drop, or click to add files" under this box and pick the dualos-logs-….zip from Downloads. Keep the file name line DualOS wrote.
+    validations:
+      required: true
   - type: textarea
     id: summary
     attributes:
@@ -50,6 +53,6 @@ body:
     id: what_happened
     attributes:
       label: What happened
-      description: What works, what doesn't, and what you did before it. Attach the logs zip here.
+      description: What works, what doesn't, and what you did before it.
     validations:
       required: true
