@@ -524,9 +524,10 @@ cd app-android
 `app/build/outputs/apk/full/release/app-full-release.apk` (OneOS) and
 `app/build/outputs/apk/probe/release/app-probe-release.apk` (OneOS Probe),
 not debuggable (no `run-as` into the app's files) and both signed with the
-OneOS release key (`CN=OneOS`, certificate SHA-256 `37560f7b…2295f83a`). The key
+DualOS release key (`CN=DualOS`, certificate SHA-256 `527bbd91…853d0a0b`; DualOS 2.0.1
+replaced the OneOS key). The key
 lives outside the repo, because the build machine's projects folder is shared:
-`~/.oneos-release/{oneos-release.jks,keystore.properties}` (mode 600) in the
+`~/.oneos-release/{dualos-release.jks,keystore.properties}` (mode 600) in the
 account that builds releases. Without it `packageFullRelease` and
 `packageProbeRelease` stop instead of writing an unsigned APK. Every update must be signed with this same key: a
 new key means every tester uninstalls first (and loses the app's root

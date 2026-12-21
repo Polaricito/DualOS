@@ -48,7 +48,7 @@ TEST_CODE_FILE = os.path.expanduser("~/.oneos-test-channel")
 # ONEOS_TEST_LEGACY=1 also publishes there, so a phone on an older build can reach the one with the code.
 LEGACY_TEST_DIR = "gdrive:OneOS/test"
 LEGACY_TEST_UPDATE_ID = "1v43DlDjts0KhmKZVdMJtZVIIag8SUgk-"
-CERT_PREFIX = "37560f7b"
+CERT_PREFIX = "527bbd91"
 MAX_BYTES = 256 * 1024 * 1024
 
 

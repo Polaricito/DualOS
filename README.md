@@ -1,8 +1,49 @@
-# DualOS 2.0.0 — Galaxy A53 5G Edition
+# DualOS 2.0.1 — Galaxy A53 5G Edition
 
-**DualOS** runs full Android 16 QPR0 custom ROM GSIs (**LineageOS 23** and **Project Infinity-X 3.5**) side-by-side next to stock **One UI 8** on a rooted **Samsung Galaxy A53 5G (SM-A536, Exynos 1280 / `s5e8825`)** — without flashing partitions, and returning cleanly to One UI in place.
+**DualOS** runs full Android 16 QPR0 custom ROM GSIs (**LineageOS**, **Infinity-X** and **Evolution X**) next to stock **One UI 8** on a rooted **Samsung Galaxy A53 5G (SM-A536, Exynos 1280 / `s5e8825`)**. Nothing is flashed, and you return to One UI in place.
 
 ---
+
+## Install
+
+1. Download `DualOS-2.0.1.apk` from the [latest release](https://github.com/Polaricito/DualOS/releases/latest) and install it. The phone must be rooted (Magisk, KernelSU or APatch).
+2. Open DualOS, grant root and pick a system. The app links to that system's image for your model and downloads the files the system needs.
+3. Copy the image to the phone, run **Set up**, then **Start**.
+
+Later versions install themselves from inside the app.
+
+**Updating from a debug build or an older DualOS 2.0.x:** 2.0.1 is the first build signed with the DualOS release key. Uninstall the old app once before installing it. Systems you already set up stay on the phone; only the app's own data is lost.
+
+## Downloads
+
+| System | Version (description) | Image |
+| :--- | :--- | :--- |
+| **LineageOS** | LineageOS 23, the last release on Android 16 QPR0 | [`DualOS_LineageOS23_GalaxyA53.img.gz`](https://github.com/Polaricito/DualOS/releases/download/images-a536e/DualOS_LineageOS23_GalaxyA53.img.gz) |
+| **Infinity-X** | Infinity-X 3.5, the last release on Android 16 QPR0 | [`DualOS_InfinityX35_GalaxyA53.img.gz`](https://github.com/Polaricito/DualOS/releases/download/images-a536e/DualOS_InfinityX35_GalaxyA53.img.gz) |
+| **Evolution X** | Evolution X 11.1, the last release on Android 16 QPR0, with its own Google apps | [`DualOS_EvolutionX_GalaxyA53.img.gz`](https://github.com/Polaricito/DualOS/releases/download/images-a536e/DualOS_EvolutionX_GalaxyA53.img.gz) |
+
+Each model gets its own image release (`images-<model>`, for now [`images-a536e`](https://github.com/Polaricito/DualOS/releases/tag/images-a536e)). The app checks each image's size and SHA-256 before using it. The files each system needs next to its image (patched framework, APEX payloads, overlays, Samsung Camera) are downloaded by the app from [DualOS-files](https://github.com/Polaricito/DualOS-files).
+
+## Status per model
+
+| Model | Status |
+| :--- | :--- |
+| **SM-A536E** | **Optimised**: LineageOS, Infinity-X and Evolution X have run full sessions on it |
+| SM-A536B, U, N, W and other A53 5G variants | **Experimental**: firmware differs between variants; the app asks you to confirm before the first session |
+
+## Reporting a problem
+
+After a session, open **Diagnostics → Session logs** and tap **Report on GitHub**. The app saves the logs zip to Downloads and opens a [prefilled issue](https://github.com/Polaricito/DualOS/issues/new?template=session-logs.yml) with your model, firmware and system. Attach the zip to the issue before sending it. Logs are redacted before they are saved, but read them through first.
+
+---
+
+## What's New in DualOS 2.0.1
+
+- **Evolution X 11.1** as a third system, with its own Google apps. It ships without Samsung Camera; Aperture gets only One UI's public camera IDs, so its lens list shows real lenses only.
+- **Optimised per model**: all three systems are Optimised on the SM-A536E and Experimental on the other A53 5G models.
+- **System names without versions**: the version is in each system's description.
+- **DualOS's own downloads and log reports**: images from this repository's per-model releases, set files from DualOS-files, and session logs reported as GitHub issues.
+- **Roblox and other AAudio games** no longer drop to 2 FPS (an AAudio MMAP stall), no more false update or restore prompts, and session times use wall-clock time.
 
 ## What's New in DualOS 2.0.0
 
@@ -23,7 +64,7 @@
 | **Device** | Samsung Galaxy A53 5G (`SM-A536E` / `SM-A536B` / `SM-A536*`, `a53x`, Exynos 1280 `s5e8825`) |
 | **Host OS** | One UI 8 (Android 16 QPR0, SDK 36, `BP2A.250805.005`) |
 | **Root** | Magisk, KernelSU, or APatch |
-| **Guest Systems** | **LineageOS 23** (Android 16 QPR0 VANILLA EXT4 GSI) & **Project Infinity-X 3.5** (Android 16 QPR0 VANILLA EXT4 GSI) |
+| **Guest Systems** | **LineageOS 23** and **Infinity-X 3.5** (Android 16 QPR0 VANILLA EXT4 GSIs), **Evolution X 11.1** (Android 16 QPR0 GSI with GApps) |
 
 Other Samsung devices are intentionally excluded from DualOS to keep patches, scripts, and APK assets tightly focused on the Galaxy A53 5G.
 
@@ -44,8 +85,10 @@ scripts/build-guest-manager.sh --debug
 
 ### 2. Build Overlay Payloads (when updating framework/services patches)
 ```bash
-scripts/make-overlays.sh
+# One set per image; Evolution X (no Samsung Camera) also needs ONEOS_HIDE_HIDDEN_CAMERA_IDS=1
+scripts/make-overlays.sh <system.img> out/overlays_<set>_r1
 ```
+Then update `app-android/packages/<set>.sha256` and `<set>.guards.txt` to the new files.
 
 ### 3. Run Unit Tests & Verification
 ```bash
@@ -64,6 +107,9 @@ cd app-android
 ./gradlew :app:assembleProbeDebug
 ```
 
+### 5. Release
+Releases are signed with the DualOS release key (`CN=DualOS`, certificate SHA-256 `527bbd91…853d0a0b`), kept outside the repository in `~/.oneos-release/` (`dualos-release.jks` and `keystore.properties`). Every update must be signed with this same key; keep an offline copy. The release APK carries no set files: they are assets of a [DualOS-files](https://github.com/Polaricito/DualOS-files) release, each named by its SHA-256, and `app-android/packages/remote.txt` names their source. The app updates itself from `update.json` in this repository's latest release.
+
 ---
 
 ## Safety Model
@@ -79,7 +125,7 @@ DualOS never flashes partitions or modifies One UI system partitions. Every dest
 
 - **[OneOS](https://github.com/fahadalijaved/OneOS)** — Original upstream OneOS application, framework patch architecture, and switcher engine that DualOS builds upon.
 - **[OneLineage](https://github.com/WeWaffles/OneLineage)** — Original session switcher concepts and shell architecture.
-- **[LineageOS](https://lineageos.org)** & **[Project Infinity-X](https://github.com/ProjectInfinity-X)** — Supported Android 16 QPR0 GSIs.
+- **[LineageOS](https://lineageos.org)**, **[Project Infinity-X](https://github.com/ProjectInfinity-X)** and **[Evolution X](https://evolution-x.org)** — Supported Android 16 QPR0 GSIs.
 - **Jetpack Compose & Material 3 Expressive** — AndroidX UI toolkit (Apache 2.0 License).
 
-*Not affiliated with Samsung, Google, LineageOS, or Project Infinity-X. Galaxy, One UI, and Android are trademarks of their respective owners.*
+*Not affiliated with Samsung, Google, LineageOS, Project Infinity-X, or Evolution X. Galaxy, One UI, and Android are trademarks of their respective owners.*

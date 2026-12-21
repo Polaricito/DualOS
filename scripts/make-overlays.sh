@@ -1793,7 +1793,7 @@ done
 # app/OneOSGuest/OneOSGuest.apk, from $STAGE/OneOSGuest.apk. The release build,
 # signed with the OneOS key: cd app-android && ./gradlew :guest:assembleRelease
 GUEST_APK=$(ls "$ROOT"/app-android/guest/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
-ONEOS_CERT=37560f7ba9e82a7977c239b77a47c7fa6df0f381cdad44810ffdcab12295f83a
+ONEOS_CERT=527bbd91188416b20149c77381d52c7a18bb8fa00e73ca2d8c57f506853d0a0b
 if [ -z "$GUEST_APK" ]; then
     rm -f "$OUT/OneOSGuest.apk"
     echo "OneOS guest app not built (app-android: ./gradlew :guest:assembleRelease): no OneOSGuest.apk copied"
